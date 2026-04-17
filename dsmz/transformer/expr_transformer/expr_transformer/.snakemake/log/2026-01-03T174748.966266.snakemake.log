@@ -1,0 +1,96 @@
+Building DAG of jobs...
+Job counts:
+	count	jobs
+	1	all
+	2	check_gene_order
+	2	export_embeddings
+	1	prep_npz
+	2	train_mgm
+	8
+
+[Sat Jan  3 17:47:49 2026]
+rule check_gene_order:
+    input: /work/ugbogu/expr_transformer/data/brca/joint.npz, /work/ugbogu/expr_transformer/data/brca/joint.meta.json
+    output: /work/ugbogu/expr_transformer/results/brca/gene_order.ok
+    log: /work/ugbogu/expr_transformer/logs/check_gene_order_brca.log
+    jobid: 6
+    reason: Missing output files: /work/ugbogu/expr_transformer/results/brca/gene_order.ok
+    wildcards: cancer=brca
+    resources: mem_mb=2000, runtime=5, gpu=0
+
+
+        set -euo pipefail
+        mkdir -p "$(dirname /work/ugbogu/expr_transformer/results/brca/gene_order.ok)" "$(dirname /work/ugbogu/expr_transformer/logs/check_gene_order_brca.log)"
+
+        # Use existing exprtf env directly
+        /work/ugbogu/.conda/envs/exprtf/bin/python /work/ugbogu/expr_transformer/src/check_gene_order.py \
+          --npz /work/ugbogu/expr_transformer/data/brca/joint.npz \
+          --meta /work/ugbogu/expr_transformer/data/brca/joint.meta.json >> /work/ugbogu/expr_transformer/logs/check_gene_order_brca.log 2>&1
+
+        echo "OK" > /work/ugbogu/expr_transformer/results/brca/gene_order.ok
+        
+
+[Sat Jan  3 17:47:49 2026]
+rule prep_npz:
+    input: /work/ugbogu/expr_transformer/data/nbl/vst_NBL_joint_batch_corrected.rds
+    output: /work/ugbogu/expr_transformer/data/nbl/joint.npz, /work/ugbogu/expr_transformer/data/nbl/joint.meta.json
+    log: /work/ugbogu/expr_transformer/logs/prep_nbl.log
+    jobid: 5
+    reason: Missing output files: /work/ugbogu/expr_transformer/data/nbl/joint.npz, /work/ugbogu/expr_transformer/data/nbl/joint.meta.json
+    wildcards: cancer=nbl
+    resources: mem_mb=8000, runtime=30, gpu=0
+
+
+        set -euo pipefail
+        mkdir -p "$(dirname /work/ugbogu/expr_transformer/data/nbl/joint.npz)" "$(dirname /work/ugbogu/expr_transformer/data/nbl/joint.meta.json)" "$(dirname /work/ugbogu/expr_transformer/logs/prep_nbl.log)"
+
+        # Verify RDS path exists (should be set in config for this cancer)
+        if [ -z "/work/ugbogu/expr_transformer/data/nbl/vst_NBL_joint_batch_corrected.rds" ] || [ "/work/ugbogu/expr_transformer/data/nbl/vst_NBL_joint_batch_corrected.rds" = "None" ] || [ ! -f "/work/ugbogu/expr_transformer/data/nbl/vst_NBL_joint_batch_corrected.rds" ]; then
+          echo "ERROR: RDS file not found or not configured for cancer nbl" >> /work/ugbogu/expr_transformer/logs/prep_nbl.log
+          echo "Add 'rds: path/to/file.rds' to config['datasets']['nbl']" >> /work/ugbogu/expr_transformer/logs/prep_nbl.log
+          exit 1
+        fi
+
+        /work/ugbogu/.conda/envs/exprtf/bin/python /work/ugbogu/expr_transformer/src/prep_rds_to_npz.py \
+          --rds /work/ugbogu/expr_transformer/data/nbl/vst_NBL_joint_batch_corrected.rds \
+          --npz /work/ugbogu/expr_transformer/data/nbl/joint.npz \
+          --meta /work/ugbogu/expr_transformer/data/nbl/joint.meta.json \
+          --cancer nbl >> /work/ugbogu/expr_transformer/logs/prep_nbl.log 2>&1
+        
+
+[Sat Jan  3 17:47:49 2026]
+rule check_gene_order:
+    input: /work/ugbogu/expr_transformer/data/nbl/joint.npz, /work/ugbogu/expr_transformer/data/nbl/joint.meta.json
+    output: /work/ugbogu/expr_transformer/results/nbl/gene_order.ok
+    log: /work/ugbogu/expr_transformer/logs/check_gene_order_nbl.log
+    jobid: 7
+    reason: Missing output files: /work/ugbogu/expr_transformer/results/nbl/gene_order.ok; Input files updated by another job: /work/ugbogu/expr_transformer/data/nbl/joint.npz, /work/ugbogu/expr_transformer/data/nbl/joint.meta.json
+    wildcards: cancer=nbl
+    resources: mem_mb=2000, runtime=5, gpu=0
+
+
+        set -euo pipefail
+        mkdir -p "$(dirname /work/ugbogu/expr_transformer/results/nbl/gene_order.ok)" "$(dirname /work/ugbogu/expr_transformer/logs/check_gene_order_nbl.log)"
+
+        # Use existing exprtf env directly
+        /work/ugbogu/.conda/envs/exprtf/bin/python /work/ugbogu/expr_transformer/src/check_gene_order.py \
+          --npz /work/ugbogu/expr_transformer/data/nbl/joint.npz \
+          --meta /work/ugbogu/expr_transformer/data/nbl/joint.meta.json >> /work/ugbogu/expr_transformer/logs/check_gene_order_nbl.log 2>&1
+
+        echo "OK" > /work/ugbogu/expr_transformer/results/nbl/gene_order.ok
+        
+
+[Sat Jan  3 17:47:49 2026]
+rule train_mgm:
+    input: /work/ugbogu/expr_transformer/results/brca/gene_order.ok, /work/ugbogu/expr_transformer/data/brca/joint.npz, /work/ugbogu/expr_transformer/data/brca/joint.meta.json
+    output: /work/ugbogu/expr_transformer/ckpt/brca_ep30.pt
+    log: /work/ugbogu/expr_transformer/logs/train_brca.log
+    jobid: 3
+    benchmark: /work/ugbogu/expr_transformer/benchmarks/train_brca.tsv
+    reason: Missing output files: /work/ugbogu/expr_transformer/ckpt/brca_ep30.pt; Input files updated by another job: /work/ugbogu/expr_transformer/results/brca/gene_order.ok
+    wildcards: cancer=brca
+    threads: 4
+    resources: mem_mb=32000, runtime=720, gpu=1
+
+RuleException in line 154 of /work/ugbogu/expr_transformer/src/Snakefile:
+NameError: The name 'epochs' is unknown in this context. Please make sure that you defined that variable. Also note that braces not used for variable access have to be escaped by repeating them, i.e. {{print $1}}

@@ -1,0 +1,3 @@
+SyntaxError:
+Only input files can be specified as functions
+  File "/work/ugbogu/expr_transformer/src/Snakefile", line 188, in <module>

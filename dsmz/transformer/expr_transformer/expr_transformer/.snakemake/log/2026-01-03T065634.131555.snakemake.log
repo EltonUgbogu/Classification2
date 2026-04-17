@@ -1,0 +1,87 @@
+Building DAG of jobs...
+Creating conda environment envs/exprtf.yml...
+Downloading and installing remote packages.
+Environment for envs/exprtf.yml created (location: .snakemake/conda/eb8bbe99)
+Using shell: /usr/bin/bash
+Provided cluster nodes: 50
+Job counts:
+	count	jobs
+	1	all
+	1	check_gene_order
+	1	export_embeddings
+	1	train_mgm
+	4
+
+[Sat Jan  3 07:00:18 2026]
+rule check_gene_order:
+    input: /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz, /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json
+    output: /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok
+    log: /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log
+    jobid: 3
+    reason: Missing output files: /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok
+    wildcards: ds=exprtf_brca_hvg500
+    resources: mem_mb=2000, runtime=5, gpu=0
+
+
+        set -euo pipefail
+        mkdir -p "$(dirname /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok)" "$(dirname /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log)"
+        python /work/ugbogu/expr_transformer/src/check_gene_order.py --npz /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz --meta /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json > /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log 2>&1
+        echo "OK" > /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok
+        
+Submitted job 3 with external jobid '63988'.
+[Sat Jan  3 07:00:28 2026]
+Error in rule check_gene_order:
+    jobid: 3
+    output: /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok
+    log: /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/expr_transformer/.snakemake/conda/eb8bbe99
+    shell:
+        
+        set -euo pipefail
+        mkdir -p "$(dirname /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok)" "$(dirname /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log)"
+        python /work/ugbogu/expr_transformer/src/check_gene_order.py --npz /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz --meta /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json > /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log 2>&1
+        echo "OK" > /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+    cluster_jobid: 63988
+
+Error executing rule check_gene_order on cluster (jobid: 3, external: 63988, jobscript: /work/ugbogu/expr_transformer/.snakemake/tmp.t8jp02ew/snakejob.check_gene_order.3.sh). For error details see the cluster log and the log files of the involved rule(s).
+Trying to restart job 3.
+
+[Sat Jan  3 07:00:28 2026]
+rule check_gene_order:
+    input: /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz, /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json
+    output: /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok
+    log: /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log
+    jobid: 3
+    reason: Missing output files: /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok
+    wildcards: ds=exprtf_brca_hvg500
+    resources: mem_mb=2000, runtime=5, gpu=0
+
+
+        set -euo pipefail
+        mkdir -p "$(dirname /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok)" "$(dirname /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log)"
+        python /work/ugbogu/expr_transformer/src/check_gene_order.py --npz /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz --meta /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json > /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log 2>&1
+        echo "OK" > /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok
+        
+Submitted job 3 with external jobid '63989'.
+[Sat Jan  3 07:00:38 2026]
+Error in rule check_gene_order:
+    jobid: 3
+    output: /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok
+    log: /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/expr_transformer/.snakemake/conda/eb8bbe99
+    shell:
+        
+        set -euo pipefail
+        mkdir -p "$(dirname /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok)" "$(dirname /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log)"
+        python /work/ugbogu/expr_transformer/src/check_gene_order.py --npz /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz --meta /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json > /work/ugbogu/expr_transformer/logs/check_gene_order_exprtf_brca_hvg500.log 2>&1
+        echo "OK" > /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+    cluster_jobid: 63989
+
+Error executing rule check_gene_order on cluster (jobid: 3, external: 63989, jobscript: /work/ugbogu/expr_transformer/.snakemake/tmp.t8jp02ew/snakejob.check_gene_order.3.sh). For error details see the cluster log and the log files of the involved rule(s).
+Job failed, going on with independent jobs.
+Exiting because a job execution failed. Look above for error message
+Complete log: /work/ugbogu/expr_transformer/.snakemake/log/2026-01-03T065634.131555.snakemake.log

@@ -1,0 +1,36 @@
+Building DAG of jobs...
+Creating conda environment envs/tcga-r-env.yaml...
+Downloading and installing remote packages.
+Environment for envs/tcga-r-env.yaml created (location: .snakemake/conda/83117be2)
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job counts:
+	count	jobs
+	1	feature_selection_unsupervised
+	1
+
+[Sat Jan  3 15:34:16 2026]
+rule feature_selection_unsupervised:
+    input: /work/ugbogu/pipeline/data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds, config/config.yaml
+    output: /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_joint_scores.tsv, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_final_gene_list.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Variance.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MAD.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MeanAbsDev.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Entropy.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_PCA.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Spearman.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MX.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_kTotal.txt
+    log: logs/feature_selection_unsupervised.log
+    jobid: 0
+
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+[Sat Jan  3 15:34:23 2026]
+Error in rule feature_selection_unsupervised:
+    jobid: 0
+    output: /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_joint_scores.tsv, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_final_gene_list.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Variance.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MAD.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MeanAbsDev.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Entropy.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_PCA.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Spearman.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MX.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_kTotal.txt
+    log: logs/feature_selection_unsupervised.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p $(dirname /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_joint_scores.tsv) $(dirname /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_final_gene_list.txt) "/work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500"
+        Rscript /work/ugbogu/pipeline/scripts/feature_selection_unsupervised.R --config config/config.yaml --vst_rds /work/ugbogu/pipeline/data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds > logs/feature_selection_unsupervised.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: /work/ugbogu/pipeline/.snakemake/log/2026-01-03T153123.259114.snakemake.log

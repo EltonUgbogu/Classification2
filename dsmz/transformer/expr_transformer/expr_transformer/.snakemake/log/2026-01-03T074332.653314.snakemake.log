@@ -1,0 +1,41 @@
+Building DAG of jobs...
+Conda environment envs/exprtf.yml will be created.
+Job counts:
+	count	jobs
+	1	all
+	1	check_gene_order
+	1	export_embeddings
+	1	train_mgm
+	4
+
+[Sat Jan  3 07:43:32 2026]
+rule check_gene_order:
+    input: /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz, /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json
+    output: /work/ugbogu/expr_transformer/results/brca_hvg500/gene_order.ok
+    log: /work/ugbogu/expr_transformer/logs/check_gene_order_brca_hvg500.log
+    jobid: 3
+    reason: Missing output files: /work/ugbogu/expr_transformer/results/brca_hvg500/gene_order.ok
+    wildcards: ds=brca_hvg500
+    resources: mem_mb=2000, runtime=5, gpu=0
+
+
+        set -euo pipefail
+        mkdir -p "$(dirname /work/ugbogu/expr_transformer/results/brca_hvg500/gene_order.ok)" "$(dirname /work/ugbogu/expr_transformer/logs/check_gene_order_brca_hvg500.log)"
+        python /work/ugbogu/expr_transformer/src/check_gene_order.py --npz /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz --meta /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json > /work/ugbogu/expr_transformer/logs/check_gene_order_brca_hvg500.log 2>&1
+        echo "OK" > /work/ugbogu/expr_transformer/results/brca_hvg500/gene_order.ok
+        
+
+[Sat Jan  3 07:43:32 2026]
+rule train_mgm:
+    input: /work/ugbogu/expr_transformer/results/brca_hvg500/gene_order.ok, /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz, /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json
+    output: /work/ugbogu/expr_transformer/ckpt/brca_hvg500_ep30.pt
+    log: /work/ugbogu/expr_transformer/logs/train_brca_hvg500.log
+    jobid: 2
+    benchmark: /work/ugbogu/expr_transformer/benchmarks/train_brca_hvg500.tsv
+    reason: Missing output files: /work/ugbogu/expr_transformer/ckpt/brca_hvg500_ep30.pt; Input files updated by another job: /work/ugbogu/expr_transformer/results/brca_hvg500/gene_order.ok
+    wildcards: ds=brca_hvg500
+    threads: 4
+    resources: mem_mb=32000, runtime=720, gpu=1
+
+RuleException in line 129 of /work/ugbogu/expr_transformer/src/Snakefile:
+NameError: The name 'benchmark' is unknown in this context. Please make sure that you defined that variable. Also note that braces not used for variable access have to be escaped by repeating them, i.e. {{print $1}}

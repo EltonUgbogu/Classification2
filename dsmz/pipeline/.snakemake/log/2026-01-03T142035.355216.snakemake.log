@@ -1,0 +1,5 @@
+Building DAG of jobs...
+ChildIOException:
+File/directory is a child to another output:
+/work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods/Entropy_corr
+/work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods/Entropy_corr/.tumour_neighbourhoods_done

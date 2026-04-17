@@ -1,0 +1,28 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job counts:
+	count	jobs
+	1	feature_selection_unsupervised
+	1
+
+[Sat Jan  3 15:43:11 2026]
+rule feature_selection_unsupervised:
+    input: /work/ugbogu/pipeline/data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds, config/config.yaml
+    output: /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_joint_scores.tsv, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_final_gene_list.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Variance.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MAD.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MeanAbsDev.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Entropy.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_PCA.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Spearman.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MX.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_kTotal.txt
+    log: logs/feature_selection_unsupervised.log
+    jobid: 0
+
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Waiting at most 5 seconds for missing files.
+MissingOutputException in line 98 of /work/ugbogu/pipeline/Snakefile:
+Missing files after 5 seconds:
+/work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_joint_scores.tsv
+/work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_final_gene_list.txt
+This might be due to filesystem latency. If that is the case, consider to increase the wait time with --latency-wait.
+Removing output files of failed job feature_selection_unsupervised since they might be corrupted:
+/work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Variance.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MAD.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MeanAbsDev.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Entropy.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_PCA.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Spearman.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MX.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_kTotal.txt
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: /work/ugbogu/pipeline/.snakemake/log/2026-01-03T154311.530898.snakemake.log

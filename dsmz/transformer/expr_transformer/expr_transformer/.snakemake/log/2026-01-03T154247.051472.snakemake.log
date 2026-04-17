@@ -1,0 +1,10 @@
+Building DAG of jobs...
+Creating conda environment envs/exprtf.yml...
+Downloading and installing remote packages.
+CreateCondaEnvironmentException:
+Could not create conda environment from /work/ugbogu/expr_transformer/envs/exprtf.yml:
+
+CondaValueError: Environment paths cannot be immediately nested under another conda environment.
+
+
+  File "/work/ugbogu/.conda/envs/smk/lib/python3.10/site-packages/snakemake/deployment/conda.py", line 312, in create

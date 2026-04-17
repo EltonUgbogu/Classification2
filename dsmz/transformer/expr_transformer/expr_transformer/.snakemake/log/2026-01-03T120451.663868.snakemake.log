@@ -1,0 +1,62 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cluster nodes: 20
+Job counts:
+	count	jobs
+	1	all
+	1	export_embeddings
+	2
+
+[Sat Jan  3 12:04:51 2026]
+rule export_embeddings:
+    input: /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt, /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz, /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json
+    output: /work/ugbogu/expr_transformer/embeddings/exprtf_brca_hvg500_embeddings.tsv
+    log: /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log
+    jobid: 1
+    benchmark: /work/ugbogu/expr_transformer/benchmarks/export_exprtf_brca_hvg500.tsv
+    reason: Forced execution
+    wildcards: ds=exprtf_brca_hvg500
+    threads: 2
+    resources: mem_mb=16000, runtime=120, gpu=1
+
+
+        set -euo pipefail
+        mkdir -p "/work/ugbogu/expr_transformer/embeddings" "/work/ugbogu/expr_transformer/benchmarks" "$(dirname /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log)"
+
+        nvidia-smi >> /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log 2>&1
+
+        "$CONDA_PREFIX/bin/python" /work/ugbogu/expr_transformer/src/export_embeddings.py \
+          --npz /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz \
+          --meta /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json \
+          --ckpt /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt \
+          --out /work/ugbogu/expr_transformer/embeddings/exprtf_brca_hvg500_embeddings.tsv \
+          --batch-size 512 >> /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log 2>&1
+        
+Submitted job 1 with external jobid '64017'.
+[Sat Jan  3 12:05:01 2026]
+Error in rule export_embeddings:
+    jobid: 1
+    output: /work/ugbogu/expr_transformer/embeddings/exprtf_brca_hvg500_embeddings.tsv
+    log: /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/expr_transformer/.snakemake/conda/42d255c2
+    shell:
+        
+        set -euo pipefail
+        mkdir -p "/work/ugbogu/expr_transformer/embeddings" "/work/ugbogu/expr_transformer/benchmarks" "$(dirname /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log)"
+
+        nvidia-smi >> /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log 2>&1
+
+        "$CONDA_PREFIX/bin/python" /work/ugbogu/expr_transformer/src/export_embeddings.py \
+          --npz /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz \
+          --meta /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json \
+          --ckpt /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt \
+          --out /work/ugbogu/expr_transformer/embeddings/exprtf_brca_hvg500_embeddings.tsv \
+          --batch-size 512 >> /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+    cluster_jobid: 64017
+
+Error executing rule export_embeddings on cluster (jobid: 1, external: 64017, jobscript: /work/ugbogu/expr_transformer/.snakemake/tmp.w_3nuqi3/snakejob.export_embeddings.1.sh). For error details see the cluster log and the log files of the involved rule(s).
+Job failed, going on with independent jobs.
+Exiting because a job execution failed. Look above for error message
+Complete log: /work/ugbogu/expr_transformer/.snakemake/log/2026-01-03T120451.663868.snakemake.log

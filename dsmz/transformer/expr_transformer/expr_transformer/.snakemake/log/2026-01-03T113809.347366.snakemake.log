@@ -1,0 +1,3 @@
+RuleException in line 121 of /work/ugbogu/expr_transformer/src/Snakefile:
+Resources values have to be integers or callables
+  File "/work/ugbogu/expr_transformer/src/Snakefile", line 121, in <module>

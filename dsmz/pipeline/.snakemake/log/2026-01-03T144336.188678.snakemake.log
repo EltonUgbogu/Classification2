@@ -1,0 +1,12 @@
+Building DAG of jobs...
+CreateCondaEnvironmentException:
+Unable to check conda version:
+Traceback (most recent call last):
+  File "/srv/software/spack/packages/linux-rocky9-zen4/gcc-14.2.0/miniforge3-4.8.3-4-Linux-x86_64-wceylqrywx6ca5fhcwpemr7ishol4nrv/bin/conda", line 12, in <module>
+    from conda.cli import main
+ModuleNotFoundError: No module named 'conda'
+
+  File "/work/ugbogu/.conda/envs/smk/lib/python3.10/site-packages/snakemake/deployment/conda.py", line 232, in create
+  File "/work/ugbogu/.conda/envs/smk/lib/python3.10/site-packages/snakemake/deployment/conda.py", line 343, in __new__
+  File "/work/ugbogu/.conda/envs/smk/lib/python3.10/site-packages/snakemake/deployment/conda.py", line 356, in __init__
+  File "/work/ugbogu/.conda/envs/smk/lib/python3.10/site-packages/snakemake/deployment/conda.py", line 410, in _check

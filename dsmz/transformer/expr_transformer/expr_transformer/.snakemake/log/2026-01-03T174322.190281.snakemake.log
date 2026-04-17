@@ -1,0 +1,5 @@
+Building DAG of jobs...
+InputFunctionException in line 87 of /work/ugbogu/expr_transformer/src/Snakefile:
+KeyError: 'rds'
+Wildcards:
+cancer=rbl

@@ -1,0 +1,90 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cluster nodes: 50
+Job counts:
+	count	jobs
+	1	all
+	1	export_embeddings
+	1	train_mgm
+	3
+
+[Sat Jan  3 08:04:02 2026]
+rule train_mgm:
+    input: /work/ugbogu/expr_transformer/results/exprtf_brca_hvg500/gene_order.ok, /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz, /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json
+    output: /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt
+    log: /work/ugbogu/expr_transformer/logs/train_exprtf_brca_hvg500.log
+    jobid: 2
+    benchmark: /work/ugbogu/expr_transformer/benchmarks/train_exprtf_brca_hvg500.tsv
+    reason: Missing output files: /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt
+    wildcards: ds=exprtf_brca_hvg500
+    threads: 4
+    resources: mem_mb=32000, runtime=720, gpu=1
+
+
+        set -euo pipefail
+        mkdir -p "/work/ugbogu/expr_transformer/ckpt" "/work/ugbogu/expr_transformer/benchmarks" "$(dirname /work/ugbogu/expr_transformer/logs/train_exprtf_brca_hvg500.log)"
+        mkdir -p "/work/ugbogu/expr_transformer/results/exprtf_brca_hvg500"
+
+        nvidia-smi >> /work/ugbogu/expr_transformer/logs/train_exprtf_brca_hvg500.log 2>&1
+
+        "$CONDA_PREFIX/bin/python" /work/ugbogu/expr_transformer/src/train_mgm.py \
+          --npz /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz \
+          --meta /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json \
+          --ckpt-dir /work/ugbogu/expr_transformer/ckpt \
+          --ckpt-prefix exprtf_brca_hvg500 \
+          --epochs 30 \
+          --batch-size 256 \
+          --log-every 100 >> /work/ugbogu/expr_transformer/logs/train_exprtf_brca_hvg500.log 2>&1
+
+        if [ ! -f /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt ]; then
+          echo "ERROR: expected checkpoint /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt not found" >> /work/ugbogu/expr_transformer/logs/train_exprtf_brca_hvg500.log
+          ls -lah /work/ugbogu/expr_transformer/ckpt >> /work/ugbogu/expr_transformer/logs/train_exprtf_brca_hvg500.log 2>&1 || true
+          exit 2
+        fi
+        
+Submitted job 2 with external jobid '64005'.
+[Sat Jan  3 08:14:53 2026]
+Finished job 2.
+1 of 3 steps (33%) done
+
+[Sat Jan  3 08:14:53 2026]
+rule export_embeddings:
+    input: /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt, /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz, /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json
+    output: /work/ugbogu/expr_transformer/embeddings/exprtf_brca_hvg500_embeddings.tsv
+    log: /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log
+    jobid: 1
+    benchmark: /work/ugbogu/expr_transformer/benchmarks/export_exprtf_brca_hvg500.tsv
+    reason: Missing output files: /work/ugbogu/expr_transformer/embeddings/exprtf_brca_hvg500_embeddings.tsv; Input files updated by another job: /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt
+    wildcards: ds=exprtf_brca_hvg500
+    threads: 2
+    resources: mem_mb=16000, runtime=120, gpu=1
+
+
+        set -euo pipefail
+        mkdir -p "/work/ugbogu/expr_transformer/embeddings" "/work/ugbogu/expr_transformer/benchmarks" "$(dirname /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log)"
+
+        nvidia-smi >> /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log 2>&1
+
+        "$CONDA_PREFIX/bin/python" /work/ugbogu/expr_transformer/src/export_embeddings.py \
+          --npz /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.npz \
+          --meta /work/ugbogu/expr_transformer/data/BRCA_HVG500_joint.meta.json \
+          --ckpt /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt \
+          --out /work/ugbogu/expr_transformer/embeddings/exprtf_brca_hvg500_embeddings.tsv \
+          --batch-size 512 >> /work/ugbogu/expr_transformer/logs/export_exprtf_brca_hvg500.log 2>&1
+        
+Submitted job 1 with external jobid '64007'.
+[Sat Jan  3 08:15:03 2026]
+Finished job 1.
+2 of 3 steps (67%) done
+
+[Sat Jan  3 08:15:03 2026]
+localrule all:
+    input: /work/ugbogu/expr_transformer/embeddings/exprtf_brca_hvg500_embeddings.tsv, /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt
+    jobid: 0
+    reason: Input files updated by another job: /work/ugbogu/expr_transformer/ckpt/exprtf_brca_hvg500_ep30.pt, /work/ugbogu/expr_transformer/embeddings/exprtf_brca_hvg500_embeddings.tsv
+    resources: mem_mb=8000, runtime=60, gpu=0
+
+[Sat Jan  3 08:15:03 2026]
+Finished job 0.
+3 of 3 steps (100%) done
+Complete log: /work/ugbogu/expr_transformer/.snakemake/log/2026-01-03T080402.546539.snakemake.log

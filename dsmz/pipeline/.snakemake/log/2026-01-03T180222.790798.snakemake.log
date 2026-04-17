@@ -1,0 +1,668 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 32
+Rules claiming more threads will be scaled down.
+Job counts:
+	count	jobs
+	1	agnostic_all_directions
+	6	hc_cell_tumour
+	11	hc_tumour
+	1	kmeans_cell
+	1	kmeans_cell_tumour
+	5	kmeans_tumour
+	4	pca_hc_cell_tumour
+	6	pca_hc_tumour
+	2	pca_kmeans_cell_tumour
+	4	pca_kmeans_tumour
+	41
+
+[Sat Jan  3 18:02:23 2026]
+rule kmeans_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MX_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MX_euc/kmeans_tumour/kmeans_tumour_clusters_optimal.rds
+    log: logs/agnostic_MX_euc_kmeans_tumour.log
+    jobid: 149
+    wildcards: direction=MX_euc
+
+
+[Sat Jan  3 18:02:23 2026]
+rule hc_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MX_corr/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MX_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MX_corr/hc_cell_tumour/hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_MX_corr_hc_cell_tumour.log
+    jobid: 84
+    wildcards: direction=MX_corr
+
+
+[Sat Jan  3 18:02:23 2026]
+rule pca_kmeans_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/kTotal_euc/pca_kmeans_tumour/pca_kmeans_tumour_clusters_optimal.rds
+    log: logs/agnostic_kTotal_euc_pca_kmeans_tumour.log
+    jobid: 152
+    wildcards: direction=kTotal_euc
+
+
+[Sat Jan  3 18:02:23 2026]
+rule hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MAD_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MAD_euc/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_MAD_euc_hc_tumour.log
+    jobid: 17
+    wildcards: direction=MAD_euc
+
+
+[Sat Jan  3 18:02:23 2026]
+rule pca_hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/PCA_euc/pca_hc_tumour/pca_hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_PCA_euc_pca_hc_tumour.log
+    jobid: 50
+    wildcards: direction=PCA_euc
+
+
+[Sat Jan  3 18:02:23 2026]
+rule hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/kTotal_corr/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_kTotal_corr_hc_tumour.log
+    jobid: 95
+    wildcards: direction=kTotal_corr
+
+
+[Sat Jan  3 18:02:23 2026]
+rule pca_kmeans_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MX_euc/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MX_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MX_euc/pca_kmeans_cell_tumour/pca_kmeans_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_MX_euc_pca_kmeans_cell_tumour.log
+    jobid: 147
+    wildcards: direction=MX_euc
+
+
+[Sat Jan  3 18:02:23 2026]
+rule pca_hc_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_corr/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MeanAbsDev_corr/pca_hc_cell_tumour/pca_hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_MeanAbsDev_corr_pca_hc_cell_tumour.log
+    jobid: 33
+    wildcards: direction=MeanAbsDev_corr
+
+
+[Sat Jan  3 18:02:23 2026]
+rule hc_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_euc/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/kTotal_euc/hc_cell_tumour/hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_kTotal_euc_hc_cell_tumour.log
+    jobid: 90
+    wildcards: direction=kTotal_euc
+
+
+[Sat Jan  3 18:02:23 2026]
+rule hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/PCA_corr/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_PCA_corr_hc_tumour.log
+    jobid: 59
+    wildcards: direction=PCA_corr
+
+
+[Sat Jan  3 18:02:24 2026]
+rule pca_hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/Spearman_corr/pca_hc_tumour/pca_hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_Spearman_corr_pca_hc_tumour.log
+    jobid: 68
+    wildcards: direction=Spearman_corr
+
+
+[Sat Jan  3 18:02:24 2026]
+rule kmeans_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MAD_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MAD_euc/kmeans_tumour/kmeans_tumour_clusters_optimal.rds
+    log: logs/agnostic_MAD_euc_kmeans_tumour.log
+    jobid: 119
+    wildcards: direction=MAD_euc
+
+
+[Sat Jan  3 18:02:24 2026]
+rule kmeans_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MeanAbsDev_euc/kmeans_cell_tumour/kmeans_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_MeanAbsDev_euc_kmeans_cell_tumour.log
+    jobid: 126
+    wildcards: direction=MeanAbsDev_euc
+
+
+[Sat Jan  3 18:02:24 2026]
+rule hc_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_corr/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MeanAbsDev_corr/hc_cell_tumour/hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_MeanAbsDev_corr_hc_cell_tumour.log
+    jobid: 36
+    wildcards: direction=MeanAbsDev_corr
+
+
+[Sat Jan  3 18:02:24 2026]
+rule hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Variance_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/Variance_euc/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_Variance_euc_hc_tumour.log
+    jobid: 5
+    wildcards: direction=Variance_euc
+
+
+[Sat Jan  3 18:02:24 2026]
+rule pca_hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Variance_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/Variance_corr/pca_hc_tumour/pca_hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_Variance_corr_pca_hc_tumour.log
+    jobid: 8
+    wildcards: direction=Variance_corr
+
+
+[Sat Jan  3 18:02:24 2026]
+rule pca_hc_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MeanAbsDev_euc/pca_hc_cell_tumour/pca_hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_MeanAbsDev_euc_pca_hc_cell_tumour.log
+    jobid: 27
+    wildcards: direction=MeanAbsDev_euc
+
+
+[Sat Jan  3 18:02:24 2026]
+rule hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Entropy_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/Entropy_euc/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_Entropy_euc_hc_tumour.log
+    jobid: 41
+    wildcards: direction=Entropy_euc
+
+
+[Sat Jan  3 18:02:24 2026]
+rule pca_hc_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_euc/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/kTotal_euc/pca_hc_cell_tumour/pca_hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_kTotal_euc_pca_hc_cell_tumour.log
+    jobid: 87
+    wildcards: direction=kTotal_euc
+
+
+[Sat Jan  3 18:02:24 2026]
+rule hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/Spearman_corr/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_Spearman_corr_hc_tumour.log
+    jobid: 71
+    wildcards: direction=Spearman_corr
+
+
+[Sat Jan  3 18:02:25 2026]
+rule kmeans_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/PCA_euc/kmeans_tumour/kmeans_tumour_clusters_optimal.rds
+    log: logs/agnostic_PCA_euc_kmeans_tumour.log
+    jobid: 137
+    wildcards: direction=PCA_euc
+
+
+[Sat Jan  3 18:02:25 2026]
+rule pca_hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/PCA_corr/pca_hc_tumour/pca_hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_PCA_corr_pca_hc_tumour.log
+    jobid: 56
+    wildcards: direction=PCA_corr
+
+
+[Sat Jan  3 18:02:25 2026]
+rule hc_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/Spearman_euc/hc_cell_tumour/hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_Spearman_euc_hc_cell_tumour.log
+    jobid: 66
+    wildcards: direction=Spearman_euc
+
+
+[Sat Jan  3 18:02:25 2026]
+rule pca_hc_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_corr/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/kTotal_corr/pca_hc_cell_tumour/pca_hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_kTotal_corr_pca_hc_cell_tumour.log
+    jobid: 93
+    wildcards: direction=kTotal_corr
+
+
+[Sat Jan  3 18:02:25 2026]
+rule pca_kmeans_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/PCA_euc/pca_kmeans_cell_tumour/pca_kmeans_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_PCA_euc_pca_kmeans_cell_tumour.log
+    jobid: 135
+    wildcards: direction=PCA_euc
+
+
+[Sat Jan  3 18:02:25 2026]
+rule hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/PCA_euc/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_PCA_euc_hc_tumour.log
+    jobid: 53
+    wildcards: direction=PCA_euc
+
+
+[Sat Jan  3 18:02:25 2026]
+rule hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MAD_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MAD_corr/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_MAD_corr_hc_tumour.log
+    jobid: 23
+    wildcards: direction=MAD_corr
+
+
+[Sat Jan  3 18:02:25 2026]
+rule hc_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_corr/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/kTotal_corr/hc_cell_tumour/hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_kTotal_corr_hc_cell_tumour.log
+    jobid: 96
+    wildcards: direction=kTotal_corr
+
+
+[Sat Jan  3 18:02:25 2026]
+rule hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MX_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MX_corr/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_MX_corr_hc_tumour.log
+    jobid: 83
+    wildcards: direction=MX_corr
+
+
+[Sat Jan  3 18:02:25 2026]
+rule pca_kmeans_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MAD_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MAD_euc/pca_kmeans_tumour/pca_kmeans_tumour_clusters_optimal.rds
+    log: logs/agnostic_MAD_euc_pca_kmeans_tumour.log
+    jobid: 116
+    wildcards: direction=MAD_euc
+
+
+[Sat Jan  3 18:02:26 2026]
+rule hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/kTotal_euc/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_kTotal_euc_hc_tumour.log
+    jobid: 89
+    wildcards: direction=kTotal_euc
+
+
+[Sat Jan  3 18:02:26 2026]
+rule hc_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MX_euc/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MX_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MX_euc/hc_cell_tumour/hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_MX_euc_hc_cell_tumour.log
+    jobid: 78
+    wildcards: direction=MX_euc
+
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+[Sat Jan  3 18:02:32 2026]
+Error in rule hc_tumour:
+    jobid: 41
+    output: results/unsupervised/agnostic_clustering/Entropy_euc/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_Entropy_euc_hc_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Entropy_euc/hc_tumour
+        Rscript /work/ugbogu/pipeline/scripts/hc_tumour.R --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Entropy_euc/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Entropy_euc/hc_tumour --base_dir /work/ugbogu/pipeline/R --label TUMOUR --max_k 8 --dist_method euclidean --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/Entropy_euc/hc_tumour/hc_tumour_clusters_optimal.rds > logs/agnostic_Entropy_euc_hc_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+
+[Sat Jan  3 18:02:32 2026]
+rule kmeans_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Variance_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/Variance_euc/kmeans_tumour/kmeans_tumour_clusters_optimal.rds
+    log: logs/agnostic_Variance_euc_kmeans_tumour.log
+    jobid: 113
+    wildcards: direction=Variance_euc
+
+[Sat Jan  3 18:02:32 2026]
+Error in rule pca_hc_cell_tumour:
+    jobid: 27
+    output: results/unsupervised/agnostic_clustering/MeanAbsDev_euc/pca_hc_cell_tumour/pca_hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_MeanAbsDev_euc_pca_hc_cell_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/pca_hc_cell_tumour
+        Rscript /work/ugbogu/pipeline/scripts/pca_hc_cell_tumour.R --cell_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/inputs/cell_expr.rds --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/pca_hc_cell_tumour --base_dir /work/ugbogu/pipeline/R --cell_label CELL --tumour_label TUMOUR --n_pcs 20 --max_k 8 --dist_method euclidean --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/MeanAbsDev_euc/pca_hc_cell_tumour/pca_hc_cell_tumour_clusters_optimal.rds > logs/agnostic_MeanAbsDev_euc_pca_hc_cell_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+
+[Sat Jan  3 18:02:32 2026]
+rule pca_hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Variance_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/Variance_euc/pca_hc_tumour/pca_hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_Variance_euc_pca_hc_tumour.log
+    jobid: 2
+    wildcards: direction=Variance_euc
+
+[Sat Jan  3 18:02:32 2026]
+[Sat Jan  3 18:02:32 2026]
+Error in rule pca_hc_cell_tumour:
+Error in rule hc_tumour:
+    jobid: 87
+    jobid: 71
+    output: results/unsupervised/agnostic_clustering/kTotal_euc/pca_hc_cell_tumour/pca_hc_cell_tumour_clusters_optimal.rds
+    output: results/unsupervised/agnostic_clustering/Spearman_corr/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_kTotal_euc_pca_hc_cell_tumour.log (check log file(s) for error message)
+    log: logs/agnostic_Spearman_corr_hc_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_euc/pca_hc_cell_tumour
+        Rscript /work/ugbogu/pipeline/scripts/pca_hc_cell_tumour.R --cell_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_euc/inputs/cell_expr.rds --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_euc/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_euc/pca_hc_cell_tumour --base_dir /work/ugbogu/pipeline/R --cell_label CELL --tumour_label TUMOUR --n_pcs 20 --max_k 8 --dist_method euclidean --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/kTotal_euc/pca_hc_cell_tumour/pca_hc_cell_tumour_clusters_optimal.rds > logs/agnostic_kTotal_euc_pca_hc_cell_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_corr/hc_tumour
+        Rscript /work/ugbogu/pipeline/scripts/hc_tumour.R --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_corr/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_corr/hc_tumour --base_dir /work/ugbogu/pipeline/R --label TUMOUR --max_k 8 --dist_method correlation --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/Spearman_corr/hc_tumour/hc_tumour_clusters_optimal.rds > logs/agnostic_Spearman_corr_hc_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+
+Job failed, going on with independent jobs.
+Job failed, going on with independent jobs.
+
+[Sat Jan  3 18:02:32 2026]
+rule pca_kmeans_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MeanAbsDev_euc/pca_kmeans_tumour/pca_kmeans_tumour_clusters_optimal.rds
+    log: logs/agnostic_MeanAbsDev_euc_pca_kmeans_tumour.log
+    jobid: 122
+    wildcards: direction=MeanAbsDev_euc
+
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+
+[Sat Jan  3 18:02:32 2026]
+rule pca_hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MeanAbsDev_euc/pca_hc_tumour/pca_hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_MeanAbsDev_euc_pca_hc_tumour.log
+    jobid: 26
+    wildcards: direction=MeanAbsDev_euc
+
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+[Sat Jan  3 18:02:33 2026]
+Error in rule pca_hc_tumour:
+    jobid: 8
+    output: results/unsupervised/agnostic_clustering/Variance_corr/pca_hc_tumour/pca_hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_Variance_corr_pca_hc_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Variance_corr/pca_hc_tumour
+        Rscript /work/ugbogu/pipeline/scripts/pca_hc_tumour.R --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Variance_corr/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Variance_corr/pca_hc_tumour --base_dir /work/ugbogu/pipeline/R --label TUMOUR --n_pcs 20 --max_k 8 --dist_method correlation --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/Variance_corr/pca_hc_tumour/pca_hc_tumour_clusters_optimal.rds > logs/agnostic_Variance_corr_pca_hc_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+
+[Sat Jan  3 18:02:33 2026]
+rule hc_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_corr/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MeanAbsDev_corr/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_MeanAbsDev_corr_hc_tumour.log
+    jobid: 35
+    wildcards: direction=MeanAbsDev_corr
+
+[Sat Jan  3 18:02:33 2026]
+Error in rule pca_hc_tumour:
+    jobid: 56
+    output: results/unsupervised/agnostic_clustering/PCA_corr/pca_hc_tumour/pca_hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_PCA_corr_pca_hc_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_corr/pca_hc_tumour
+        Rscript /work/ugbogu/pipeline/scripts/pca_hc_tumour.R --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_corr/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_corr/pca_hc_tumour --base_dir /work/ugbogu/pipeline/R --label TUMOUR --n_pcs 20 --max_k 8 --dist_method correlation --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/PCA_corr/pca_hc_tumour/pca_hc_tumour_clusters_optimal.rds > logs/agnostic_PCA_corr_pca_hc_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+
+[Sat Jan  3 18:02:33 2026]
+rule kmeans_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/MeanAbsDev_euc/kmeans_tumour/kmeans_tumour_clusters_optimal.rds
+    log: logs/agnostic_MeanAbsDev_euc_kmeans_tumour.log
+    jobid: 125
+    wildcards: direction=MeanAbsDev_euc
+
+[Sat Jan  3 18:02:33 2026]
+Error in rule hc_tumour:
+    jobid: 23
+    output: results/unsupervised/agnostic_clustering/MAD_corr/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_MAD_corr_hc_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MAD_corr/hc_tumour
+        Rscript /work/ugbogu/pipeline/scripts/hc_tumour.R --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MAD_corr/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MAD_corr/hc_tumour --base_dir /work/ugbogu/pipeline/R --label TUMOUR --max_k 8 --dist_method correlation --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/MAD_corr/hc_tumour/hc_tumour_clusters_optimal.rds > logs/agnostic_MAD_corr_hc_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+
+[Sat Jan  3 18:02:33 2026]
+rule pca_kmeans_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/pam50_euc/pca_kmeans_tumour/pca_kmeans_tumour_clusters_optimal.rds
+    log: logs/agnostic_pam50_euc_pca_kmeans_tumour.log
+    jobid: 158
+    wildcards: direction=pam50_euc
+
+[Sat Jan  3 18:02:33 2026]
+Error in rule kmeans_tumour:
+    jobid: 137
+    output: results/unsupervised/agnostic_clustering/PCA_euc/kmeans_tumour/kmeans_tumour_clusters_optimal.rds
+    log: logs/agnostic_PCA_euc_kmeans_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/kmeans_tumour
+        Rscript /work/ugbogu/pipeline/scripts/kmeans_tumour.R --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/kmeans_tumour --base_dir /work/ugbogu/pipeline/R --label TUMOUR --k_min 2 --k_max 8 --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/PCA_euc/kmeans_tumour/kmeans_tumour_clusters_optimal.rds > logs/agnostic_PCA_euc_kmeans_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+
+[Sat Jan  3 18:02:33 2026]
+rule kmeans_cell:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/inputs/cell_expr.rds
+    output: results/unsupervised/agnostic_clustering/Spearman_euc/kmeans_cell/kmeans_cell_clusters_optimal.rds
+    log: logs/agnostic_Spearman_euc_kmeans_cell.log
+    jobid: 142
+    wildcards: direction=Spearman_euc
+
+[Sat Jan  3 18:02:34 2026]
+Error in rule pca_kmeans_cell_tumour:
+    jobid: 135
+    output: results/unsupervised/agnostic_clustering/PCA_euc/pca_kmeans_cell_tumour/pca_kmeans_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_PCA_euc_pca_kmeans_cell_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/pca_kmeans_cell_tumour
+        Rscript /work/ugbogu/pipeline/scripts/pca_kmeans_cell_tumour.R --cell_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/inputs/cell_expr.rds --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/pca_kmeans_cell_tumour --base_dir /work/ugbogu/pipeline/R --cell_label CELL --tumour_label TUMOUR --n_pcs 20 --k_min 2 --k_max 8 --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/PCA_euc/pca_kmeans_cell_tumour/pca_kmeans_cell_tumour_clusters_optimal.rds > logs/agnostic_PCA_euc_pca_kmeans_cell_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+[Sat Jan  3 18:02:34 2026]
+
+Error in rule hc_cell_tumour:
+    jobid: 66
+    output: results/unsupervised/agnostic_clustering/Spearman_euc/hc_cell_tumour/hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_Spearman_euc_hc_cell_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/hc_cell_tumour
+        Rscript /work/ugbogu/pipeline/scripts/hc_cell_tumour.R --cell_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/inputs/cell_expr.rds --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/hc_cell_tumour --base_dir /work/ugbogu/pipeline/R --cell_label CELL --tumour_label TUMOUR --max_k 8 --dist_method euclidean --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/Spearman_euc/hc_cell_tumour/hc_cell_tumour_clusters_optimal.rds > logs/agnostic_Spearman_euc_hc_cell_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+Job failed, going on with independent jobs.
+[Sat Jan  3 18:02:34 2026]
+Error in rule hc_tumour:
+    jobid: 53
+    output: results/unsupervised/agnostic_clustering/PCA_euc/hc_tumour/hc_tumour_clusters_optimal.rds
+    log: logs/agnostic_PCA_euc_hc_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/hc_tumour
+        Rscript /work/ugbogu/pipeline/scripts/hc_tumour.R --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/PCA_euc/hc_tumour --base_dir /work/ugbogu/pipeline/R --label TUMOUR --max_k 8 --dist_method euclidean --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/PCA_euc/hc_tumour/hc_tumour_clusters_optimal.rds > logs/agnostic_PCA_euc_hc_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+[Sat Jan  3 18:02:34 2026]
+Error in rule hc_cell_tumour:
+    jobid: 96
+    output: results/unsupervised/agnostic_clustering/kTotal_corr/hc_cell_tumour/hc_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_kTotal_corr_hc_cell_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_corr/hc_cell_tumour
+        Rscript /work/ugbogu/pipeline/scripts/hc_cell_tumour.R --cell_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_corr/inputs/cell_expr.rds --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_corr/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/kTotal_corr/hc_cell_tumour --base_dir /work/ugbogu/pipeline/R --cell_label CELL --tumour_label TUMOUR --max_k 8 --dist_method correlation --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/kTotal_corr/hc_cell_tumour/hc_cell_tumour_clusters_optimal.rds > logs/agnostic_kTotal_corr_hc_cell_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+[Sat Jan  3 18:02:34 2026]
+Error in rule pca_kmeans_tumour:
+    jobid: 116
+    output: results/unsupervised/agnostic_clustering/MAD_euc/pca_kmeans_tumour/pca_kmeans_tumour_clusters_optimal.rds
+    log: logs/agnostic_MAD_euc_pca_kmeans_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MAD_euc/pca_kmeans_tumour
+        Rscript /work/ugbogu/pipeline/scripts/pca_kmeans_tumour.R --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MAD_euc/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MAD_euc/pca_kmeans_tumour --base_dir /work/ugbogu/pipeline/R --label TUMOUR --n_pcs 20 --k_min 2 --k_max 8 --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/MAD_euc/pca_kmeans_tumour/pca_kmeans_tumour_clusters_optimal.rds > logs/agnostic_MAD_euc_pca_kmeans_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+[Sat Jan  3 18:02:34 2026]
+Finished job 17.
+1 of 41 steps (2%) done
+[Sat Jan  3 18:02:34 2026]
+Finished job 90.
+2 of 41 steps (5%) done
+[Sat Jan  3 18:02:35 2026]
+Finished job 78.
+3 of 41 steps (7%) done
+[Sat Jan  3 18:02:35 2026]
+Finished job 5.
+4 of 41 steps (10%) done
+[Sat Jan  3 18:02:36 2026]
+Finished job 89.
+5 of 41 steps (12%) done
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+[Sat Jan  3 18:02:39 2026]
+Finished job 84.
+6 of 41 steps (15%) done
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+[Sat Jan  3 18:02:43 2026]
+Finished job 95.
+7 of 41 steps (17%) done
+[Sat Jan  3 18:02:45 2026]
+Finished job 36.
+8 of 41 steps (20%) done
+[Sat Jan  3 18:02:46 2026]
+Finished job 149.
+9 of 41 steps (22%) done
+[Sat Jan  3 18:02:50 2026]
+Finished job 59.
+10 of 41 steps (24%) done
+[Sat Jan  3 18:02:51 2026]
+Finished job 119.
+11 of 41 steps (27%) done
+Terminating processes on user request, this might take some time.
+[Sat Jan  3 18:02:53 2026]
+Finished job 83.
+12 of 41 steps (29%) done
+[Sat Jan  3 18:02:53 2026]
+Error in rule kmeans_cell_tumour:
+    jobid: 126
+    output: results/unsupervised/agnostic_clustering/MeanAbsDev_euc/kmeans_cell_tumour/kmeans_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_MeanAbsDev_euc_kmeans_cell_tumour.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/kmeans_cell_tumour
+        Rscript /work/ugbogu/pipeline/scripts/kmeans_cell_tumour.R --cell_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/inputs/cell_expr.rds --tumour_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/inputs/tumour_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/MeanAbsDev_euc/kmeans_cell_tumour --base_dir /work/ugbogu/pipeline/R --cell_label CELL --tumour_label TUMOUR --k_min 2 --k_max 8 --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/MeanAbsDev_euc/kmeans_cell_tumour/kmeans_cell_tumour_clusters_optimal.rds > logs/agnostic_MeanAbsDev_euc_kmeans_cell_tumour.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+[Sat Jan  3 18:02:53 2026]
+Error in rule kmeans_cell:
+    jobid: 142
+    output: results/unsupervised/agnostic_clustering/Spearman_euc/kmeans_cell/kmeans_cell_clusters_optimal.rds
+    log: logs/agnostic_Spearman_euc_kmeans_cell.log (check log file(s) for error message)
+    conda-env: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+    shell:
+        
+        mkdir -p /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/kmeans_cell
+        Rscript /work/ugbogu/pipeline/scripts/kmeans_cell.R --cell_rds /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/inputs/cell_expr.rds --outdir /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/kmeans_cell --base_dir /work/ugbogu/pipeline/R --label CELL --k_min 2 --k_max 8 --seed 42 --cluster_rds results/unsupervised/agnostic_clustering/Spearman_euc/kmeans_cell/kmeans_cell_clusters_optimal.rds > logs/agnostic_Spearman_euc_kmeans_cell.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Job failed, going on with independent jobs.
+[Sat Jan  3 18:02:54 2026]
+Finished job 33.
+13 of 41 steps (32%) done
+Cancelling snakemake on user request.

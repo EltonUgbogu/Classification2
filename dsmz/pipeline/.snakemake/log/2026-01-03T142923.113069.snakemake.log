@@ -1,0 +1,140 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 32
+Rules claiming more threads will be scaled down.
+Job counts:
+	count	jobs
+	18	build_agnostic_mats
+	8	build_tumour_neighbourhood_input_featureset
+	1	build_tumour_neighbourhood_input_pam50
+	162	consensus_ccp_cell_tumour
+	18	dsmz_dsmz_similarity_graph
+	1	feature_selection_unsupervised
+	18	hc_cell
+	18	hc_cell_tumour
+	18	hc_tumour
+	9	kmeans_cell
+	9	kmeans_cell_tumour
+	9	kmeans_tumour
+	18	pca_hc_cell
+	18	pca_hc_cell_tumour
+	18	pca_hc_tumour
+	9	pca_kmeans_cell
+	9	pca_kmeans_cell_tumour
+	9	pca_kmeans_tumour
+	1	pipeline_targets
+	1	summarize_p_consensus_all
+	16	tumour_neighbourhood_p_consensus_featureset
+	2	tumour_neighbourhood_p_consensus_pam50
+	16	tumour_neighbourhood_qc_umap_featureset
+	2	tumour_neighbourhood_qc_umap_pam50
+	16	tumour_neighbourhoods_hc_featureset
+	2	tumour_neighbourhoods_hc_pam50
+	426
+
+[Sat Jan  3 14:29:23 2026]
+rule build_agnostic_mats:
+    input: /work/ugbogu/pipeline/data/brca/bcc_analysis_results/dsmz_vst_bcc_batch_corrected.rds, /work/ugbogu/pipeline/data/brca/bcc_analysis_results/tcga_vst_brca_subtype_batch_corrected.rds, /work/ugbogu/pipeline/resources/pam50_ensembl_ids.txt
+    output: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/tumour_expr.rds
+    log: logs/build_agnostic_mats_pam50_euc.log
+    jobid: 397
+    wildcards: direction=pam50_euc
+
+
+        mkdir -p $(dirname /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/cell_expr.rds) $(dirname /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/tumour_expr.rds)
+        Rscript scripts/build_agnostic_direction_mats.R --cell_rds /work/ugbogu/pipeline/data/brca/bcc_analysis_results/dsmz_vst_bcc_batch_corrected.rds --tumour_rds /work/ugbogu/pipeline/data/brca/bcc_analysis_results/tcga_vst_brca_subtype_batch_corrected.rds --genes /work/ugbogu/pipeline/resources/pam50_ensembl_ids.txt --out_cell /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/cell_expr.rds --out_tumour /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/tumour_expr.rds > logs/build_agnostic_mats_pam50_euc.log 2>&1
+        
+
+[Sat Jan  3 14:29:23 2026]
+rule feature_selection_unsupervised:
+    input: /work/ugbogu/pipeline/data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds, config/config.yaml
+    output: /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_joint_scores.tsv, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_final_gene_list.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Variance.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MAD.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MeanAbsDev.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Entropy.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_PCA.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Spearman.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MX.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_kTotal.txt
+    log: logs/feature_selection_unsupervised.log
+    jobid: 1
+
+
+        mkdir -p $(dirname /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_joint_scores.tsv) $(dirname /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_final_gene_list.txt) "/work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500"
+        Rscript scripts/feature_selection_unsupervised.R --config config/config.yaml --vst_rds /work/ugbogu/pipeline/data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds > logs/feature_selection_unsupervised.log 2>&1
+        
+[Sat Jan  3 14:29:23 2026]
+Error in rule build_agnostic_mats:
+    jobid: 397
+    output: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/tumour_expr.rds
+    log: logs/build_agnostic_mats_pam50_euc.log (check log file(s) for error message)
+    shell:
+        
+        mkdir -p $(dirname /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/cell_expr.rds) $(dirname /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/tumour_expr.rds)
+        Rscript scripts/build_agnostic_direction_mats.R --cell_rds /work/ugbogu/pipeline/data/brca/bcc_analysis_results/dsmz_vst_bcc_batch_corrected.rds --tumour_rds /work/ugbogu/pipeline/data/brca/bcc_analysis_results/tcga_vst_brca_subtype_batch_corrected.rds --genes /work/ugbogu/pipeline/resources/pam50_ensembl_ids.txt --out_cell /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/cell_expr.rds --out_tumour /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_euc/inputs/tumour_expr.rds > logs/build_agnostic_mats_pam50_euc.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+
+[Sat Jan  3 14:29:23 2026]
+rule build_tumour_neighbourhood_input_pam50:
+    input: /work/ugbogu/pipeline/data/brca/bcc_preprocessing_results/TCGA-BRCA_PAM50_expr_matrix.rds, /work/ugbogu/pipeline/data/brca/bcc_preprocessing_results/DSMZ-BCC_PAM50_expr_matrix.rds, /work/ugbogu/pipeline/data/dsmz/DSMZ_metadata.csv
+    output: /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/expr_matrix.rds, /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/cell_line_to_original_sample_id.rds
+    log: logs/build_tumour_neighbourhood_input_pam50.log
+    jobid: 425
+
+
+            set -euo pipefail
+            mkdir -p $(dirname /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/expr_matrix.rds)
+            Rscript scripts/build_dsmz_tcga_pam50matrix.R --config config/config.yaml > logs/build_tumour_neighbourhood_input_pam50.log 2>&1
+            test -s /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/expr_matrix.rds || (echo "ERROR: missing /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/expr_matrix.rds" >&2; exit 1)
+            test -s /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/cell_line_to_original_sample_id.rds  || (echo "ERROR: missing /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/cell_line_to_original_sample_id.rds"  >&2; exit 1)
+            
+
+[Sat Jan  3 14:29:23 2026]
+rule build_agnostic_mats:
+    input: /work/ugbogu/pipeline/data/brca/bcc_analysis_results/dsmz_vst_bcc_batch_corrected.rds, /work/ugbogu/pipeline/data/brca/bcc_analysis_results/tcga_vst_brca_subtype_batch_corrected.rds, /work/ugbogu/pipeline/resources/pam50_ensembl_ids.txt
+    output: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/tumour_expr.rds
+    log: logs/build_agnostic_mats_pam50_corr.log
+    jobid: 398
+    wildcards: direction=pam50_corr
+
+
+        mkdir -p $(dirname /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/cell_expr.rds) $(dirname /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/tumour_expr.rds)
+        Rscript scripts/build_agnostic_direction_mats.R --cell_rds /work/ugbogu/pipeline/data/brca/bcc_analysis_results/dsmz_vst_bcc_batch_corrected.rds --tumour_rds /work/ugbogu/pipeline/data/brca/bcc_analysis_results/tcga_vst_brca_subtype_batch_corrected.rds --genes /work/ugbogu/pipeline/resources/pam50_ensembl_ids.txt --out_cell /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/cell_expr.rds --out_tumour /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/tumour_expr.rds > logs/build_agnostic_mats_pam50_corr.log 2>&1
+        
+[Sat Jan  3 14:29:23 2026]
+Error in rule feature_selection_unsupervised:
+    jobid: 1
+    output: /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_joint_scores.tsv, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_final_gene_list.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Variance.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MAD.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MeanAbsDev.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Entropy.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_PCA.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Spearman.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MX.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_kTotal.txt
+    log: logs/feature_selection_unsupervised.log (check log file(s) for error message)
+    shell:
+        
+        mkdir -p $(dirname /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_joint_scores.tsv) $(dirname /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/hvg_final_gene_list.txt) "/work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500"
+        Rscript scripts/feature_selection_unsupervised.R --config config/config.yaml --vst_rds /work/ugbogu/pipeline/data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds > logs/feature_selection_unsupervised.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Sat Jan  3 14:29:23 2026]
+Error in rule build_tumour_neighbourhood_input_pam50:
+    jobid: 425
+    output: /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/expr_matrix.rds, /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/cell_line_to_original_sample_id.rds
+    log: logs/build_tumour_neighbourhood_input_pam50.log (check log file(s) for error message)
+    shell:
+        
+            set -euo pipefail
+            mkdir -p $(dirname /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/expr_matrix.rds)
+            Rscript scripts/build_dsmz_tcga_pam50matrix.R --config config/config.yaml > logs/build_tumour_neighbourhood_input_pam50.log 2>&1
+            test -s /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/expr_matrix.rds || (echo "ERROR: missing /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/expr_matrix.rds" >&2; exit 1)
+            test -s /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/cell_line_to_original_sample_id.rds  || (echo "ERROR: missing /work/ugbogu/pipeline/results/unsupervised/tumour_neighbourhoods_input/pam50/cell_line_to_original_sample_id.rds"  >&2; exit 1)
+            
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Sat Jan  3 14:29:23 2026]
+Error in rule build_agnostic_mats:
+    jobid: 398
+    output: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/tumour_expr.rds
+    log: logs/build_agnostic_mats_pam50_corr.log (check log file(s) for error message)
+    shell:
+        
+        mkdir -p $(dirname /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/cell_expr.rds) $(dirname /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/tumour_expr.rds)
+        Rscript scripts/build_agnostic_direction_mats.R --cell_rds /work/ugbogu/pipeline/data/brca/bcc_analysis_results/dsmz_vst_bcc_batch_corrected.rds --tumour_rds /work/ugbogu/pipeline/data/brca/bcc_analysis_results/tcga_vst_brca_subtype_batch_corrected.rds --genes /work/ugbogu/pipeline/resources/pam50_ensembl_ids.txt --out_cell /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/cell_expr.rds --out_tumour /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/pam50_corr/inputs/tumour_expr.rds > logs/build_agnostic_mats_pam50_corr.log 2>&1
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: /work/ugbogu/pipeline/.snakemake/log/2026-01-03T142923.113069.snakemake.log

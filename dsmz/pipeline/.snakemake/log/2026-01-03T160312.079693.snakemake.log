@@ -1,0 +1,22 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job counts:
+	count	jobs
+	1	kmeans_cell_tumour
+	1
+
+[Sat Jan  3 16:03:12 2026]
+rule kmeans_cell_tumour:
+    input: /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/inputs/cell_expr.rds, /work/ugbogu/pipeline/results/unsupervised/agnostic_clustering/Spearman_euc/inputs/tumour_expr.rds
+    output: results/unsupervised/agnostic_clustering/Spearman_euc/kmeans_cell_tumour/kmeans_cell_tumour_clusters_optimal.rds
+    log: logs/agnostic_Spearman_euc_kmeans_cell_tumour.log
+    jobid: 0
+    wildcards: direction=Spearman_euc
+
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+[Sat Jan  3 16:03:20 2026]
+Finished job 0.
+1 of 1 steps (100%) done
+Complete log: /work/ugbogu/pipeline/.snakemake/log/2026-01-03T160312.079693.snakemake.log

@@ -1,0 +1,231 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Sync only Stage 7 debug essentials for supported profiles:
+#   - Shared DSMZ inputs
+#   - Profile-specific VST RDS
+#   - Profile-specific unsupervised result roots
+#
+# Modes:
+#   SYNC_MODE=repo     (default, Option A) mirror into repo layout:
+#                      <repo>/data/... and <repo>/results/unsupervised/...
+#   SYNC_MODE=external (Option B) mirror into EXTERNAL_ROOT:
+#                      <external>/data/... and <external>/results/unsupervised/...
+#
+# Optional:
+#   APPLY_CONFIG_PATCH=1 with SYNC_MODE=external writes a patch snippet for
+#   pipeline/config/config.yaml for profiles brca, nbl, rbl.
+
+REMOTE_HOST="${REMOTE_HOST:-ugbogu@jarvis}"
+REMOTE_ROOT="${REMOTE_ROOT:-/work/ugbogu/pipeline}"
+LOCAL_REPO="${LOCAL_REPO:-$HOME/classification_of_dsmz_celllines}"
+SYNC_MODE="${SYNC_MODE:-repo}"            # repo | external
+EXTERNAL_ROOT="${EXTERNAL_ROOT:-$HOME/jarvis_pipeline_data}"
+PROFILES="${PROFILES:-brca nbl rbl}"      # space-separated subset
+DRY_RUN="${DRY_RUN:-0}"                   # 1 => rsync --dry-run
+DO_COMMIT="${DO_COMMIT:-0}"               # 1 => git add/commit after sync
+NO_PUSH="${NO_PUSH:-1}"                   # 1 => skip push if DO_COMMIT=1
+DEFAULT_MSG="${DEFAULT_MSG:-Sync Jarvis Stage 7 inputs/results for brca nbl rbl}"
+APPLY_CONFIG_PATCH="${APPLY_CONFIG_PATCH:-0}"
+
+CONFIG_FILE="${CONFIG_FILE:-$LOCAL_REPO/pipeline/config/config.yaml}"
+
+if [[ ! -d "$LOCAL_REPO" ]]; then
+  echo "ERROR: LOCAL_REPO does not exist: $LOCAL_REPO"
+  exit 1
+fi
+
+if [[ "$SYNC_MODE" != "repo" && "$SYNC_MODE" != "external" ]]; then
+  echo "ERROR: SYNC_MODE must be 'repo' or 'external' (got: $SYNC_MODE)"
+  exit 1
+fi
+
+if [[ "$SYNC_MODE" == "repo" ]]; then
+  DEST_ROOT="$LOCAL_REPO"
+else
+  DEST_ROOT="$EXTERNAL_ROOT"
+fi
+
+get_remote_vst_rel() {
+  case "$1" in
+    brca) echo "data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds" ;;
+    nbl)  echo "data/nbl/preprocessing_results/vst_NBL_joint_batch_corrected.rds" ;;
+    rbl)  echo "data/rbl/preprocessing_results/vst_RBL_joint_batch_corrected.rds" ;;
+    *)    return 1 ;;
+  esac
+}
+
+get_local_vst_rel() {
+  case "$1" in
+    brca) echo "data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds" ;;
+    nbl)  echo "data/nbl/preprocessing_results/vst_NBL_joint_batch_corrected.rds" ;;
+    rbl)  echo "data/rbl/preprocessing_results/vst_RBL_joint_batch_corrected.rds" ;;
+    *)    return 1 ;;
+  esac
+}
+
+rsync_one() {
+  local src="$1"
+  local dst="$2"
+  local is_dir="${3:-0}"
+  local -a args=(-avz)
+
+  if [[ "$DRY_RUN" == "1" ]]; then
+    args+=(--dry-run)
+  fi
+
+  if [[ "$is_dir" == "1" ]]; then
+    rsync "${args[@]}" "${REMOTE_HOST}:${src}/" "${dst}/"
+  else
+    rsync "${args[@]}" "${REMOTE_HOST}:${src}" "${dst}/"
+  fi
+}
+
+echo "==> Sync mode: $SYNC_MODE"
+echo "==> Destination root: $DEST_ROOT"
+echo "==> Profiles: $PROFILES"
+echo "==> Remote: ${REMOTE_HOST}:${REMOTE_ROOT}"
+
+echo "==> Creating destination directories"
+mkdir -p "$DEST_ROOT/data/dsmz"
+for p in $PROFILES; do
+  case "$p" in
+    brca)
+      mkdir -p "$DEST_ROOT/data/brca/bcc_analysis_results"
+      ;;
+    nbl)
+      mkdir -p "$DEST_ROOT/data/nbl/preprocessing_results"
+      ;;
+    rbl)
+      mkdir -p "$DEST_ROOT/data/rbl/preprocessing_results"
+      ;;
+    *)
+      echo "ERROR: Unsupported profile '$p' (supported: brca nbl rbl)"
+      exit 1
+      ;;
+  esac
+  mkdir -p "$DEST_ROOT/results/unsupervised/$p"
+done
+
+echo "==> Syncing shared DSMZ inputs"
+rsync_one "$REMOTE_ROOT/data/dsmz/DSMZ_count_gene.rds" "$DEST_ROOT/data/dsmz"
+rsync_one "$REMOTE_ROOT/data/dsmz/DSMZ_metadata.csv" "$DEST_ROOT/data/dsmz"
+
+for p in $PROFILES; do
+  remote_vst_rel="$(get_remote_vst_rel "$p")"
+  local_vst_rel="$(get_local_vst_rel "$p")"
+
+  echo "==> Syncing $p VST RDS"
+  rsync_one "$REMOTE_ROOT/$remote_vst_rel" "$DEST_ROOT/$(dirname "$local_vst_rel")"
+
+  echo "==> Syncing $p unsupervised root"
+  rsync_one "$REMOTE_ROOT/results/unsupervised/$p" "$DEST_ROOT/results/unsupervised/$p" 1
+done
+
+echo "==> Verifying required files"
+for p in $PROFILES; do
+  if [[ ! -f "$DEST_ROOT/results/unsupervised/$p/tumour_neighbourhoods/final_consensus_all/dsmz_cellline_graph_node_stats.tsv" ]]; then
+    echo "ERROR: Missing node stats for $p"
+    exit 1
+  fi
+  if [[ ! -f "$DEST_ROOT/results/unsupervised/$p/tumour_neighbourhoods/final_consensus_all/resolved_dsmz_neighbors.tsv" ]]; then
+    echo "ERROR: Missing resolved neighbors for $p"
+    exit 1
+  fi
+  if [[ ! -f "$DEST_ROOT/$(get_local_vst_rel "$p")" ]]; then
+    echo "ERROR: Missing VST RDS for $p"
+    exit 1
+  fi
+done
+
+if [[ ! -f "$DEST_ROOT/data/dsmz/DSMZ_count_gene.rds" ]]; then
+  echo "ERROR: Missing DSMZ_count_gene.rds"
+  exit 1
+fi
+if [[ ! -f "$DEST_ROOT/data/dsmz/DSMZ_metadata.csv" ]]; then
+  echo "ERROR: Missing DSMZ_metadata.csv"
+  exit 1
+fi
+
+echo "==> Quick checks"
+ls -lh "$DEST_ROOT/data/dsmz"
+if [[ -d "$DEST_ROOT/data/brca/bcc_analysis_results" ]]; then
+  ls -lh "$DEST_ROOT/data/brca/bcc_analysis_results"
+fi
+if [[ -d "$DEST_ROOT/results/unsupervised/brca/tumour_neighbourhoods/final_consensus_all" ]]; then
+  ls -lh "$DEST_ROOT/results/unsupervised/brca/tumour_neighbourhoods/final_consensus_all"
+fi
+
+if [[ "$SYNC_MODE" == "external" && "$APPLY_CONFIG_PATCH" == "1" ]]; then
+  if [[ ! -f "$CONFIG_FILE" ]]; then
+    echo "ERROR: Cannot patch config; missing file: $CONFIG_FILE"
+    exit 1
+  fi
+
+  echo "==> Writing external-path patch snippet"
+  cat > "$LOCAL_REPO/external_paths_patch.yaml" <<EOF
+profiles:
+  brca:
+    paths:
+      unsup_root: $EXTERNAL_ROOT/results/unsupervised/brca
+      vst_joint_rds: $EXTERNAL_ROOT/data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds
+      cell_vst_rds: $EXTERNAL_ROOT/data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds
+      tumour_vst_rds: $EXTERNAL_ROOT/data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds
+      dsmz_counts_rds: $EXTERNAL_ROOT/data/dsmz/DSMZ_count_gene.rds
+      dsmz_meta_csv: $EXTERNAL_ROOT/data/dsmz/DSMZ_metadata.csv
+      meta_tsv: $EXTERNAL_ROOT/data/dsmz/DSMZ_metadata.csv
+
+  nbl:
+    paths:
+      unsup_root: $EXTERNAL_ROOT/results/unsupervised/nbl
+      vst_joint_rds: $EXTERNAL_ROOT/data/nbl/preprocessing_results/vst_NBL_joint_batch_corrected.rds
+      cell_vst_rds: $EXTERNAL_ROOT/data/nbl/preprocessing_results/vst_NBL_joint_batch_corrected.rds
+      tumour_vst_rds: $EXTERNAL_ROOT/data/nbl/preprocessing_results/vst_NBL_joint_batch_corrected.rds
+      dsmz_counts_rds: $EXTERNAL_ROOT/data/dsmz/DSMZ_count_gene.rds
+      dsmz_meta_csv: $EXTERNAL_ROOT/data/dsmz/DSMZ_metadata.csv
+      meta_tsv: $EXTERNAL_ROOT/data/dsmz/DSMZ_metadata.csv
+
+  rbl:
+    paths:
+      unsup_root: $EXTERNAL_ROOT/results/unsupervised/rbl
+      vst_joint_rds: $EXTERNAL_ROOT/data/rbl/preprocessing_results/vst_RBL_joint_batch_corrected.rds
+      cell_vst_rds: $EXTERNAL_ROOT/data/rbl/preprocessing_results/vst_RBL_joint_batch_corrected.rds
+      tumour_vst_rds: $EXTERNAL_ROOT/data/rbl/preprocessing_results/vst_RBL_joint_batch_corrected.rds
+      dsmz_counts_rds: $EXTERNAL_ROOT/data/dsmz/DSMZ_count_gene.rds
+      dsmz_meta_csv: $EXTERNAL_ROOT/data/dsmz/DSMZ_metadata.csv
+      meta_tsv: $EXTERNAL_ROOT/data/dsmz/DSMZ_metadata.csv
+EOF
+  echo "Wrote: $LOCAL_REPO/external_paths_patch.yaml"
+  echo "Apply this snippet manually to $CONFIG_FILE (brca/nbl/rbl paths only)."
+fi
+
+if [[ "$DO_COMMIT" == "1" ]]; then
+  if [[ ! -d "$LOCAL_REPO/.git" ]]; then
+    echo "ERROR: DO_COMMIT=1 requires LOCAL_REPO to be a git repository"
+    exit 1
+  fi
+
+  cd "$LOCAL_REPO"
+  if [[ "$SYNC_MODE" == "repo" ]]; then
+    git add -A data results/unsupervised jarvis_hpc_mac_commit.sh || true
+  else
+    git add -A jarvis_hpc_mac_commit.sh external_paths_patch.yaml || true
+  fi
+
+  if git diff --cached --quiet; then
+    echo "==> Nothing staged for commit."
+    exit 0
+  fi
+
+  MSG="${1:-$DEFAULT_MSG}"
+  git commit -m "$MSG"
+
+  if [[ "$NO_PUSH" != "1" ]]; then
+    git push
+  else
+    echo "==> NO_PUSH=1, skipping git push"
+  fi
+fi
+
+echo "==> Sync complete."

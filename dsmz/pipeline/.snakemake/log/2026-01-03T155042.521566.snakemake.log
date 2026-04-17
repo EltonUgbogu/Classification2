@@ -1,0 +1,29 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job counts:
+	count	jobs
+	1	feature_selection_unsupervised
+	1
+
+[Sat Jan  3 15:50:42 2026]
+rule feature_selection_unsupervised:
+    input: /work/ugbogu/pipeline/data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds, config/config.yaml
+    output: /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/BRCA_TCGA-DSMZ_HVG500_joint_ranks_kTotal_vs_MX.tsv, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/BRCA_TCGA-DSMZ_HVG500_genes_MX_top500.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Variance.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MAD.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MeanAbsDev.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Entropy.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_PCA.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_Spearman.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_MX.txt, /work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500/genes_top500_kTotal.txt
+    log: logs/feature_selection_unsupervised.log
+    jobid: 0
+
+
+        mkdir -p $(dirname "/work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/BRCA_TCGA-DSMZ_HVG500_joint_ranks_kTotal_vs_MX.tsv") $(dirname "/work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/BRCA_TCGA-DSMZ_HVG500_genes_MX_top500.txt") "/work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised/feature_sets_top500"
+        Rscript "/work/ugbogu/pipeline/scripts/feature_selection_unsupervised.R" \
+          --config="/work/ugbogu/pipeline/config/config.yaml" \
+          --outdir="/work/ugbogu/pipeline/results/unsupervised/feature_selection_unsupervised" \
+          --vst_rds="/work/ugbogu/pipeline/data/brca/bcc_analysis_results/vst_dsmz_bcc_tcga_brca_batch_corrected.rds" \
+          > "logs/feature_selection_unsupervised.log" 2>&1
+        
+Activating conda environment: /work/ugbogu/pipeline/.snakemake/conda/83117be2
+[Sat Jan  3 15:51:41 2026]
+Finished job 0.
+1 of 1 steps (100%) done
+Complete log: /work/ugbogu/pipeline/.snakemake/log/2026-01-03T155042.521566.snakemake.log
